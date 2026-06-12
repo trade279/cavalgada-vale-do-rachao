@@ -1,0 +1,302 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cavalgada Vale do Rachão 2026 - Inscrição</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+    color:#333;
+}
+
+header{
+    background:#2b1b0f;
+    color:white;
+    text-align:center;
+    padding:30px 20px;
+}
+
+.logo{
+    max-width:450px;
+    width:100%;
+}
+
+header h1{
+    margin:15px 0 10px;
+}
+
+header p{
+    margin:5px 0;
+}
+
+.container{
+    max-width:800px;
+    margin:20px auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.valor{
+    text-align:center;
+    color:#28a745;
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.info{
+    background:#fff4d6;
+    border-left:5px solid #f5a623;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:25px;
+    line-height:1.8;
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+    font-weight:bold;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.pix{
+    margin-top:25px;
+    text-align:center;
+    background:#f8f8f8;
+    padding:20px;
+    border-radius:10px;
+}
+
+.pix img{
+    width:220px;
+    max-width:100%;
+}
+
+.btn{
+    display:block;
+    width:100%;
+    text-align:center;
+    padding:18px;
+    border:none;
+    border-radius:10px;
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    font-size:16px;
+    margin-top:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    opacity:0.9;
+}
+
+.finalizar{
+    background:#2b1b0f;
+}
+
+.mp{
+    background:#009EE3;
+}
+
+.whats{
+    background:#25D366;
+}
+
+footer{
+    text-align:center;
+    color:#777;
+    padding:20px;
+}
+
+#status{
+    margin-top:20px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+    <!-- Substitua pela URL da sua logo -->
+    <img src="logo-cavalgada.png" alt="Logo Cavalgada" class="logo">
+
+    <h1>Cavalgada Vale do Rachão 2026</h1>
+
+    <p>Cajueiro - AL</p>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="valor">
+            R$ 120,00
+        </div>
+
+        <div class="info">
+            <strong>Informações do Evento</strong><br><br>
+
+            📅 Data: 20 de Setembro de 2026<br>
+            🕒 Horário: 07:00h<br>
+            📍 Local: Cajueiro - AL
+        </div>
+
+        <form id="inscricaoForm">
+
+            <label for="nome">Nome Completo</label>
+            <input
+                type="text"
+                id="nome"
+                required
+            >
+
+            <label for="telefone">Telefone (WhatsApp)</label>
+            <input
+                type="tel"
+                id="telefone"
+                placeholder="(82) 99999-9999"
+                required
+            >
+
+            <label for="camisa">Tamanho da Camisa</label>
+            <select id="camisa" required>
+                <option value="">Selecione</option>
+                <option>PP</option>
+                <option>P</option>
+                <option>M</option>
+                <option>G</option>
+                <option>GG</option>
+                <option>XGG</option>
+            </select>
+
+            <button
+                type="submit"
+                class="btn finalizar"
+            >
+                FINALIZAR INSCRIÇÃO
+            </button>
+
+        </form>
+
+        <div id="status"></div>
+
+        <a
+            class="btn mp"
+            href="https://mpago.la/2MhyCQW"
+            target="_blank"
+        >
+            PAGAR AGORA (PIX, CRÉDITO OU DÉBITO)
+        </a>
+
+        <a
+            class="btn whats"
+            href="https://wa.me/5582999004637"
+            target="_blank"
+        >
+            ENVIAR COMPROVANTE NO WHATSAPP
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Cavalgada Vale do Rachão - Cajueiro/AL
+</footer>
+
+<script>
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbws3FigdYOYlvJbUjzZtVi90QkseVHn3atL-rHhvvx6zmKPx0ddynZlL1EQRqpfNY0E/exec";
+
+document.getElementById("inscricaoForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const botao = document.querySelector(".finalizar");
+    const status = document.getElementById("status");
+
+    botao.disabled = true;
+    botao.textContent = "ENVIANDO...";
+
+    const dados = {
+        nome: document.getElementById("nome").value,
+        telefone: document.getElementById("telefone").value,
+        camisa: document.getElementById("camisa").value
+    };
+
+    try {
+
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
+
+        status.innerHTML = "✅ Inscrição realizada com sucesso! Agora efetue o pagamento.";
+
+        const mensagem = `Olá! Realizei minha inscrição na Cavalgada Vale do Rachão 2026.%0A%0ANome: ${dados.nome}%0ATelefone: ${dados.telefone}%0ATamanho da camisa: ${dados.camisa}%0A%0AEstou enviando o comprovante de pagamento.`;
+
+        setTimeout(() => {
+            window.open(
+                `https://wa.me/5582999004637?text=${mensagem}`,
+                "_blank"
+            );
+        }, 1000);
+
+        document.getElementById("inscricaoForm").reset();
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        status.innerHTML = "❌ Erro ao enviar inscrição. Tente novamente.";
+
+    } finally {
+
+        botao.disabled = false;
+        botao.textContent = "FINALIZAR INSCRIÇÃO";
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
